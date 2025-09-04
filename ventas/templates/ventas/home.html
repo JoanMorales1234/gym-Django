@@ -1,0 +1,45 @@
+{% extends 'layout.html' %}
+{% block content %}
+
+    <div class="container-fluid mt-4" style="padding-left:40px; padding-right:40px;">
+        <h2 class="text-center mb-4">Ventas</h2>
+        <!-- Botón alineado encima de la tabla -->
+        <div class="row mb-3">
+            <div class="col-auto">
+                <a class="btn btn-success active"  href="{% url 'agregarVentas' %}" >Agregar</a>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <table class="table table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th class="bg-danger text-white" >ID</th>
+                        <th class="bg-danger text-white" >Descripción</th>
+                        <th class="bg-danger text-white" >Cantidad</th>
+                        <th class="bg-danger text-white" >Precio</th>
+                        <th class="bg-danger text-white" >Total</th>
+                        <th class="bg-danger text-white" >ACCIÓN</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for vents in Contend %}
+                    <tr>
+                        <td>{{ vents.id_venta }}</td>
+                        <td>{{ vents.metodo_pago }}</td>
+                        <td>{{ vents.id_usuario }}</td>
+                        <td>{{ vents.prec_total }}</td>
+                        <td>{{ vents.prec_total }}</td>
+                        <td>
+                            <a class="btn btn-danger" href="{% url 'eliminarVentas' vents.id_venta %}"> Eliminar </a>
+                            <a class="btn btn-warning" href="{% url 'editarVentas' vents.id_venta %}"> Editar </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,52 @@
+
+{% extends 'layout.html' %}
+{% block content %}
+<div class="container-fluid mt-4" style="padding-left:40px; padding-right:40px;">
+	<h2 class="text-center mb-4">Membresías</h2>
+	<div class="row mb-3">
+		<div class="col-auto">
+			<a class="btn btn-success active" href="{% url 'agregarMembresias' %}">Agregar</a>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-12">
+			<table class="table table-bordered table-hover">
+				<thead>
+					<tr>
+						<th class="bg-danger text-white" scope="col">ID</th>
+						<th class="bg-danger text-white" scope="col">Foto</th>
+						<th class="bg-danger text-white" scope="col">Nombre</th>
+						<th class="bg-danger text-white" scope="col">Apellido</th>
+						<th class="bg-danger text-white" scope="col">Identificación</th>
+						<th class="bg-danger text-white" scope="col">Teléfono</th>
+						<th class="bg-danger text-white" scope="col">Acciones</th>
+					</tr>
+				</thead>
+				<tbody>
+					{% for membresia in membresia %}
+					<tr>
+						<th scope="row"> {{ membresia.id }}</th>
+						<td>
+							{% if membresia.fotoUsuario %}
+								<img src="{{ membresia.fotoUsuario.url }}" alt="Foto" width="75" height="55" style="object-fit:cover;">
+							{% else %}
+								<img src="https://via.placeholder.com/80x80?text=Sin+Foto" alt="Sin foto" width="75" height="55" style="object-fit:cover;">
+							{% endif %}
+						</td>
+						<td>{{ membresia.nombre }}</td>
+						<td>{{ membresia.apellido }}</td>
+						<td>{{ membresia.identificacion }}</td>
+						<td>{{ membresia.telefono }}</td>
+						<td>
+							<a class="btn btn-danger btn-sm" href="{% url 'eliminarMembresias' membresia.id %}">Eliminar</a>
+							<a class="btn btn-primary btn-sm" href="{% url 'editarMembresias' membresia.id %}">Editar</a>
+						</td>
+					</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>
+{% endblock %}
+

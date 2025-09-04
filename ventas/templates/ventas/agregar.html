@@ -1,0 +1,14 @@
+{% extends 'layout.html' %} 
+
+{% block content %}  
+    <div class="container text-center">
+        <h1>Agregar Ventas</h1><br>
+        <form method="POST"> 
+            {% csrf_token %}  
+            <div class="form-group">
+                {{new}}  
+            </div>   
+            <button class="btn btn-primary">NEW</button>
+        </form> 
+    </div>
+{% endblock %}

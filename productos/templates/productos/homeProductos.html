@@ -1,0 +1,52 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="container-fluid mt-4" style="padding-left:40px; padding-right:40px;">
+    <h2 class="text-center mb-4">Productos</h2>
+    <div class="row mb-3">
+        <div class="col-auto">
+            <a class="btn btn-success active" href="{% url 'agregarProductos' %}">Agregar</a>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12">
+            <table class="table table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th class="bg-danger text-white" scope="col">ID</th>
+                        <th class="bg-danger text-white" scope="col">Foto</th>
+                        <th class="bg-danger text-white" scope="col">Producto</th>
+                        <th class="bg-danger text-white" scope="col">Descripcion</th>
+                        <th class="bg-danger text-white" scope="col">Stock</th>
+                        <th class="bg-danger text-white" scope="col">Estado</th>
+                        <th class="bg-danger text-white" scope="col">Precio Venta</th>
+                        <th class="bg-danger text-white" scope="col">Accion</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for producto in productos %}
+                    <tr>
+                        <th scope="row"> {{ producto.id }}</th>
+                        <td>
+                            {% if producto.imagen %}
+                                <img src="{{ producto.imagen.url }}" width="75" height="55" style="object-fit:cover;">
+                            {% else %}
+                                No hay imagen
+                            {% endif %}
+                        </td>
+                        <td> {{ producto.producto }}</td>
+                        <td> {{ producto.descripcion }}</td>
+                        <td> {{ producto.stock }}</td>
+                        <td> {{ producto.estado }}</td>
+                        <td> {{ producto.precio_venta }}</td>
+                        <td>
+                            <a class="btn btn-danger" href="{% url 'eliminarProductos' producto.id %}"> Eliminar </a>
+                            <a class="btn btn-warning" href="{% url 'editarProductos' producto.id %}"> Editar </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

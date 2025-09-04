@@ -1,0 +1,12 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+    <div class="container text-center">
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+            {{new}}  
+            <button class="btn btn-outline-light btn-sm text-center">UPDATE</button>
+        </form>
+    </div>
+{% endblock %}
